@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RCentro - Dashboard</title>
+  <title>Pruebas Rcentro - Dashboard</title>
   
   <!-- ==========================================
        ESTILOS (CSS) - DISEÑO MODERNO
@@ -162,9 +162,9 @@
       margin: 12px 0 6px 0;
     }
 
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
+  .bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
       gap: 4px;
       background: rgba(0, 0, 0, 0.04);
       padding: 4px;
@@ -173,8 +173,6 @@
 
     .seg {
       height: 18px;
-      min-width: 24px;
-      flex: 1;
       border-radius: 4px;
       display: flex;
       align-items: center;
