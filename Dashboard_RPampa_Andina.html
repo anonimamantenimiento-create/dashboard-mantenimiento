@@ -163,17 +163,23 @@
     }
 
     .bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
       gap: 4px;
       background: rgba(0, 0, 0, 0.04);
-      padding: 3px;
+      padding: 4px;
       border-radius: 8px;
     }
 
     .seg {
-      height: 10px;
-      flex: 1;
+      height: 18px;
       border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .ok { background: var(--color-ok); }
@@ -690,9 +696,10 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
     ======================================================================================================
     👇 INICIO DE DATOS JSON - REEMPLAZAR ÚNICAMENTE EL CONTENIDO DE LA VARIABLE `dashboard` 👇
     ======================================================================================================
-    */
-    const dashboard = {"Region":"Pampa Andina","Periodo":"Octubre 2026","Zonas":[{"Zona":"Bariloche","Semaforo":"🟡","Total":7,"Cumplen":4,"No cumplen":3,"Criticas":1,"Amarillas":2,"Texto Dashboard":"3 de 7 sucursales no cumplen el objetivo","Tendencia":{"estado":"↓ empeora","texto":"-2 sucursales vs Sep"},"criticos":["Suc 177 → Frio 20% | GE 25% | IE 24%"],"reincidencias":["Suc 9\nFrío: Sep 73%, Oct 71%"],"conclusiones":["Foco de atención inmediata en la sucursal 177 por incumplimientos simultáneos en Frío, GE e IE.","Existe riesgo operativo asociado a la pérdida de cumplimiento respecto del mes anterior.","Priorizar la recuperación de las sucursales que dejaron de cumplir durante octubre.","Mantener seguimiento específico sobre las reincidencias detectadas para evitar mayores desvíos."]},{"Zona":"Esquel","Semaforo":"🟢","Total":10,"Cumplen":8,"No cumplen":2,"Criticas":2,"Amarillas":0,"Texto Dashboard":"2 de 10 sucursales no cumplen el objetivo","Tendencia":{"estado":"↑ mejora significativa","texto":"+3 sucursales vs Sep"},"criticos":["Suc 147 → Frio 41% | ","Suc 212 → Frio 32% | GE 20% | "],"reincidencias":["Suc 147\nFrío: Sep 62%, Oct 41% / GE: Sep 60%, Oct 75%","Suc 212\nFrío: Sep 77%, Oct 32%"],"conclusiones":["Las principales alertas se concentran en las sucursales 147 y 212.","A pesar de la mejora general de la zona, persisten desvíos relevantes en Frío y GE.","Priorizar acciones correctivas sobre las sucursales críticas para consolidar la mejora lograda.","Mantener el monitoreo de reincidencias para evitar que vuelvan a afectar el cumplimiento zonal."]},{"Zona":"La Pampa","Semaforo":"🔴","Total":14,"Cumplen":6,"No cumplen":8,"Criticas":5,"Amarillas":3,"Texto Dashboard":"8 de 14 sucursales no cumplen el objetivo","Tendencia":{"estado":"↓ deterioro significativo","texto":"-4 sucursales vs Sep"},"criticos":["Suc 117 → IE 33%","Suc 122 → GE 50% | ","Suc 143 → IE 50%","Suc 196 → IE 27%","Suc 203 → GE 0% | "],"reincidencias":["Suc 122\nGE: Jun 60%, Jul 0%, Ago 0%, Sep 20%, Oct 50%","Suc 203\nGE: Ene 0%, Feb 0%, Mar 0%, Abr 0%, May 0%, Jun 0%, Jul 0%, Ago 0%, Sep 0%, Oct 0%"],"conclusiones":["La zona presenta un deterioro significativo respecto de septiembre.","Los principales riesgos operativos están asociados a incumplimientos recurrentes en GE e IE.","Las prioridades de gestión deben centrarse en las sucursales 117, 122, 143, 196 y 203.","Se recomienda ejecutar planes correctivos focalizados y realizar seguimiento intensivo sobre las reincidencias identificadas."]}]};
+  */
+    const dashboard = { "Region": "Pampa Andina", "Periodo": "Noviembre 2026", "Zonas": [ { "Zona": "Bariloche", "Semaforo": "🔴", "Total": 7, "Cumplen": 3, "No cumplen": 4, "Criticas": 2, "Amarillas": 2, "Texto Dashboard": "4 de 7 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↓ empeora", "texto": "-1 sucursal vs Oct" }, "criticos": [ "Suc 4 → Frio 57% | IE 20%", "Suc 177 → Frio 0% | GE 0% | IE 0%" ], "reincidencias": [ "Suc 4\nIE: Oct 77%, Nov 20%", "Suc 9\nFrío: Sep 73%, Oct 71%, Nov 74%", "Suc 177\nFrío: Oct 20%, Nov 0% / GE: Oct 25%, Nov 0% / IE: Oct 24%, Nov 0%" ], "conclusiones": [ "Focos de atención inmediata: Priorizar la sucursal 177, que registra 0% de cumplimiento en Frío Alimentario, Grupos Electrógenos e Instalaciones Eléctricas. También requiere atención la sucursal 4, con Frío 57% e Instalaciones Eléctricas 20%.", "Riesgos operativos: La sucursal 177 presenta incumplimientos simultáneos en los tres rubros críticos, mientras que la sucursal 4 registra un deterioro importante en Instalaciones Eléctricas, pasando del 77% en octubre al 20% en noviembre.", "Prioridades de gestión: Concentrar las acciones en las sucursales 177 y 4. Mantener el seguimiento de la sucursal 9, que registra incumplimientos consecutivos en Frío Alimentario durante septiembre, octubre y noviembre.", "Recomendaciones: Verificar las tareas preventivas pendientes en las sucursales críticas, identificar las causas de los incumplimientos y establecer un plan de recuperación. La reducción de 4 a 3 sucursales cumplidoras respecto de octubre requiere reforzar el seguimiento." ] }, { "Zona": "Esquel", "Semaforo": "🟡", "Total": 10, "Cumplen": 6, "No cumplen": 4, "Criticas": 2, "Amarillas": 2, "Texto Dashboard": "4 de 10 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↓ empeora", "texto": "-2 sucursales vs Oct" }, "criticos": [ "Suc 17 → Frio 44% | IE 55%", "Suc 147 → Frio 38% | IE 17%" ], "reincidencias": [ "Suc 147\nFrío: Sep 62%, Oct 41%, Nov 38% / IE: Oct 69%, Nov 17%", "Suc 212\nGE: Oct 20%, Nov 75%" ], "conclusiones": [ "Focos de atención inmediata: Priorizar la sucursal 147, con Frío Alimentario 38% e Instalaciones Eléctricas 17%. La sucursal 17 también requiere intervención por sus incumplimientos en Frío Alimentario 44% e Instalaciones Eléctricas 55%.", "Riesgos operativos: Los bajos niveles de cumplimiento en Frío Alimentario e Instalaciones Eléctricas de las sucursales 17 y 147 representan riesgos para la continuidad operativa. La sucursal 147 presenta además un deterioro sostenido en ambos rubros.", "Prioridades de gestión: Concentrar las acciones correctivas en las sucursales 147 y 17. Mantener el seguimiento de Grupos Electrógenos en la sucursal 212, que registra incumplimientos en octubre y noviembre.", "Recomendaciones: Revisar los mantenimientos preventivos pendientes de Frío Alimentario e Instalaciones Eléctricas en las sucursales críticas. Establecer acciones de recuperación para la sucursal 147 y verificar las causas de sus reincidencias. La reducción de 8 a 6 sucursales cumplidoras respecto de octubre requiere reforzar el seguimiento." ] }, { "Zona": "La Pampa", "Semaforo": "🟡", "Total": 14, "Cumplen": 11, "No cumplen": 3, "Criticas": 3, "Amarillas": 0, "Texto Dashboard": "3 de 14 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↑ mejora significativa", "texto": "+5 sucursales vs Oct" }, "criticos": [ "Suc 127 → IE 25%", "Suc 143 → IE 33%", "Suc 203 → GE 0% | " ], "reincidencias": [ "Suc 143\nIE: Oct 50%, Nov 33%", "Suc 203\nGE: Ene 0%, Feb 0%, Mar 0%, Abr 0%, May 0%, Jun 0%, Jul 0%, Ago 0%, Sep 0%, Oct 0%, Nov 0%" ], "conclusiones": [ "Focos de atención inmediata: Priorizar la sucursal 203, que registra 0% de cumplimiento en Grupos Electrógenos. También requieren atención las sucursales 127 y 143, con cumplimiento eléctrico del 25% y 33%, respectivamente.", "Riesgos operativos: La sucursal 203 presenta incumplimiento sostenido en Grupos Electrógenos durante todos los meses registrados, lo que representa un riesgo para la disponibilidad del respaldo eléctrico. Las sucursales 127 y 143 presentan bajos niveles de cumplimiento en Instalaciones Eléctricas.", "Prioridades de gestión: Resolver el incumplimiento prolongado de la sucursal 203 y atender los desvíos eléctricos de las sucursales 127 y 143. La sucursal 143 requiere seguimiento especial por el deterioro del 50% en octubre al 33% en noviembre.", "Recomendaciones: Revisar la programación y ejecución de los mantenimientos preventivos de Grupos Electrógenos en la sucursal 203. Establecer acciones correctivas para las sucursales 127 y 143. Sostener la mejora significativa registrada, con 11 sucursales cumplidoras frente a las 6 de octubre." ] } ] };
     /* 
+
     ======================================================================================================
     👆 FIN DE DATOS JSON - NO TOCAR NADA DESDE AQUÍ EN ADELANTE 👆
     ======================================================================================================
@@ -701,7 +708,7 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
     const data = dashboard.Zonas;
 
     // FUNCIONES DE RENDERIZADO
-    function bar(ok, warn, bad) {
+    function bar(ok, warn, bad, criticosList = []) {
       let h = '<div class="bar-container">';
       h += '<div class="bar">';
       for (let i = 0; i < ok; i++) {
@@ -711,7 +718,9 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
         h += '<div class="seg warn"></div>';
       }
       for (let i = 0; i < bad; i++) {
-        h += '<div class="seg bad"></div>';
+        const match = criticosList[i] ? criticosList[i].match(/Suc\s*(\d+)/i) : null;
+        const numSuc = match ? match[1] : '';
+        h += `<div class="seg bad">${numSuc}</div>`;
       }
       h += '</div>';
 
@@ -756,7 +765,8 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
           ${bar(
             z.Cumplen,
             z.Amarillas,
-            z.Criticas
+            z.Criticas,
+            z.criticos
           )}
 
           <div class="cum-text">
