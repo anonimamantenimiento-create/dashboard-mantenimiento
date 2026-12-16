@@ -164,16 +164,24 @@
 
     .bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 4px;
       background: rgba(0, 0, 0, 0.04);
-      padding: 3px;
+      padding: 4px;
       border-radius: 8px;
     }
 
     .seg {
-      height: 10px;
+      height: 18px;
+      min-width: 24px;
       flex: 1;
       border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .ok { background: var(--color-ok); }
@@ -691,7 +699,7 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
     👇 INICIO DE DATOS JSON - REEMPLAZAR ÚNICAMENTE EL CONTENIDO DE LA VARIABLE `dashboard` 👇
     ======================================================================================================
     */
-    const dashboard = {"Region":"Sur","Periodo":"Octubre 2026","Zonas":[{"Zona":"C. Rivadavia","Semaforo":"🔴","Total":11,"Cumplen":3,"No cumplen":8,"Criticas":4,"Amarillas":4,"Texto Dashboard":"8 de 11 sucursales no cumplen el objetivo","Tendencia":{"estado":"↓ empeora","texto":"-2 sucursales vs Sep"},"criticos":["Suc 24 → GE 25% | ","Suc 25 → GE 25% | ","Suc 159 → GE 0% | ","Suc 218 → GE 20% | "],"reincidencias":["Suc 24\nGE: May 0%, Jun 20%, Jul 0%, Ago 25%, Sep 20%, Oct 25%","Suc 25\nGE: May 0%, Jun 20%, Jul 0%, Ago 0%, Sep 20%, Oct 25%","Suc 159\nGE: Sep 0%, Oct 0%","Suc 191\nGE: Ago 50%, Sep 50%, Oct 60%"],"conclusiones":["Focos de atención inmediata en sucursales 24, 25, 159 y 218 por incumplimientos persistentes en grupos electrógenos.","El principal riesgo operativo está asociado a la baja cobertura de mantenimiento de GE.","Priorizar acciones correctivas sobre los equipos con reincidencias sostenidas.","Mantener seguimiento periódico para revertir la tendencia negativa respecto de septiembre."]},{"Zona":"SCN","Semaforo":"🟡","Total":12,"Cumplen":9,"No cumplen":3,"Criticas":1,"Amarillas":2,"Texto Dashboard":"3 de 12 sucursales no cumplen el objetivo","Tendencia":{"estado":"↔ estable","texto":"sin cambios"},"criticos":["Suc 160 → Frio 0% | GE 0% | IE 0%"],"reincidencias":["Suc 160\nFrío: Feb 66%, Mar 66%, Abr 0%, May 47%, Jun 10%, Jul 0%, Ago 39%, Sep 17%, Oct 0% / GE: Sep 60%, Oct 0% / IE: Feb 17%, Mar 17%, Abr 0%, May 72%, Jun 0%, Jul 0%, Ago 78%, Sep 6%, Oct 0%","Suc 192\nFrío: Ene 77%, Feb 0%, Mar 0%, Abr 19%, May 9%, Jun 0%, Jul 0%, Ago 0%, Sep 0%, Oct 74% / IE: Feb 0%, Mar 0%, Abr 7%, May 0%, Jun 0%, Jul 15%, Ago 0%, Sep 0%, Oct 69%"],"conclusiones":["La principal atención debe centrarse en la sucursal 160 por desempeño nulo en los tres rubros críticos.","El riesgo operativo general de la zona es moderado debido al alto porcentaje de cumplimiento.","Priorizar el cierre de desvíos históricos detectados en las sucursales reincidentes.","Sostener las buenas prácticas actuales para mantener la estabilidad de la zona."]},{"Zona":"SCS","Semaforo":"🔴","Total":16,"Cumplen":6,"No cumplen":10,"Criticas":3,"Amarillas":7,"Texto Dashboard":"10 de 16 sucursales no cumplen el objetivo","Tendencia":{"estado":"↓ deterioro significativo","texto":"-4 sucursales vs Sep"},"criticos":["Suc 43 → IE 55%","Suc 91 → GE 0% | ","Suc 360 → IE 13%"],"reincidencias":["Suc 43\nIE: Sep 78%, Oct 55%","Suc 138\nFrío: Jun 73%, Jul 70%, Ago 55%, Sep 68%, Oct 68%"],"conclusiones":["La zona presenta deterioro significativo respecto del mes anterior.","Existen riesgos asociados a instalaciones eléctricas y grupos electrógenos.","Las prioridades inmediatas son las sucursales 43, 91 y 360.","Se recomienda reforzar el control de reincidencias y ejecutar planes correctivos focalizados."]},{"Zona":"TDF","Semaforo":"🟡","Total":12,"Cumplen":7,"No cumplen":5,"Criticas":3,"Amarillas":2,"Texto Dashboard":"5 de 12 sucursales no cumplen el objetivo","Tendencia":{"estado":"↔ estable","texto":"sin cambios"},"criticos":["Suc 40 → Frio 0% | GE 0% | IE 22%","Suc 56 → IE 17%","Suc 220 → IE 0%"],"reincidencias":["Suc 56\nIE: Jun 57%, Jul 67%, Ago 67%, Sep 33%, Oct 17%","Suc 166\nIE: Jun 70%, Jul 67%, Ago 33%, Sep 50%, Oct 62%","Suc 220\nIE: Ene 0%, Feb 0%, Mar 0%, Abr 0%, May 0%, Jun 0%, Jul 0%, Ago 0%, Sep 0%, Oct 0%"],"conclusiones":["Las principales alertas se concentran en instalaciones eléctricas.","La sucursal 220 mantiene incumplimiento estructural sostenido.","Priorizar acciones correctivas sobre las sucursales críticas y reincidentes.","Mantener seguimiento mensual para evitar deterioro de la zona."]}]};
+    const dashboard = { "Region": "Sur", "Periodo": "Noviembre 2026", "Zonas": [ { "Zona": "C. Rivadavia", "Semaforo": "🟢", "Total": 11, "Cumplen": 9, "No cumplen": 2, "Criticas": 0, "Amarillas": 2, "Texto Dashboard": "2 de 11 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↑ mejora significativa", "texto": "+6 sucursales vs Oct" }, "criticos": [], "reincidencias": [ "Suc 24\nGE: May 0%, Jun 20%, Jul 0%, Ago 25%, Sep 20%, Oct 25%, Nov 75%" ], "conclusiones": [ "Focos de atención inmediata: Realizar seguimiento de los 2 establecimientos que no alcanzan el objetivo. No se registran sucursales críticas.", "Riesgos operativos: La zona presenta una situación favorable, con 9 de 11 establecimientos cumpliendo el objetivo. La sucursal 24 registra antecedentes de incumplimiento en Grupos Electrógenos, aunque mejoró del 25% en octubre al 75% en noviembre.", "Prioridades de gestión: Consolidar la recuperación del mantenimiento preventivo en la sucursal 24 y resolver los desvíos de los 2 establecimientos clasificados en amarillo.", "Recomendaciones: Verificar las tareas pendientes de Grupos Electrógenos en la sucursal 24 y coordinar su regularización. Sostener la mejora significativa registrada respecto de octubre, cuando cumplían 3 establecimientos frente a los 9 actuales." ] }, { "Zona": "SCN", "Semaforo": "🟡", "Total": 12, "Cumplen": 9, "No cumplen": 3, "Criticas": 1, "Amarillas": 2, "Texto Dashboard": "3 de 12 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↔ estable", "texto": "sin cambios" }, "criticos": [ "Suc 160 → Frio 6% | " ], "reincidencias": [ "Suc 160\nFrío: Feb 66%, Mar 66%, Abr 0%, May 47%, Jun 10%, Jul 0%, Ago 39%, Sep 17%, Oct 0%, Nov 6% / GE: Sep 60%, Oct 0%, Nov 75% / IE: Feb 17%, Mar 17%, Abr 0%, May 72%, Jun 0%, Jul 0%, Ago 78%, Sep 6%, Oct 0%, Nov 78%" ], "conclusiones": [ "Focos de atención inmediata: Priorizar la sucursal 160, que presenta un cumplimiento del 6% en Frío Alimentario.", "Riesgos operativos: La sucursal 160 registra incumplimientos reiterados en Frío Alimentario, Grupos Electrógenos e Instalaciones Eléctricas. El bajo cumplimiento en frío representa un riesgo para la continuidad operativa y la conservación de productos.", "Prioridades de gestión: Concentrar las acciones correctivas en la sucursal 160, especialmente en Frío Alimentario. Mantener el seguimiento de los otros 2 establecimientos que no cumplen el objetivo.", "Recomendaciones: Revisar los mantenimientos preventivos pendientes de la sucursal 160, identificar las causas de sus reincidencias y establecer un plan de recuperación. La zona mantiene 9 sucursales cumplidoras, sin cambios respecto de octubre." ] }, { "Zona": "SCS", "Semaforo": "🟡", "Total": 16, "Cumplen": 12, "No cumplen": 4, "Criticas": 1, "Amarillas": 3, "Texto Dashboard": "4 de 16 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↑ mejora significativa", "texto": "+6 sucursales vs Oct" }, "criticos": [ "Suc 91 → GE 50% | " ], "reincidencias": [ "Suc 91\nFrío: Oct 75%, Nov 74% / GE: Oct 0%, Nov 50%" ], "conclusiones": [ "Focos de atención inmediata: Priorizar la sucursal 91, que presenta un cumplimiento del 50% en Grupos Electrógenos.", "Riesgos operativos: La sucursal 91 registra incumplimientos consecutivos en Frío Alimentario y Grupos Electrógenos. Aunque el cumplimiento de Grupos Electrógenos mejoró del 0% en octubre al 50% en noviembre, permanece en condición crítica.", "Prioridades de gestión: Resolver los desvíos de Grupos Electrógenos en la sucursal 91 y mantener el seguimiento de Frío Alimentario, que registra 74% de cumplimiento. Atender también los 3 establecimientos clasificados en amarillo.", "Recomendaciones: Verificar las tareas preventivas pendientes en la sucursal 91 y establecer acciones para superar el umbral de cumplimiento. Consolidar la mejora significativa de la zona, que pasó de 6 a 12 sucursales cumplidoras respecto de octubre." ] }, { "Zona": "TDF", "Semaforo": "🟡", "Total": 12, "Cumplen": 6, "No cumplen": 6, "Criticas": 5, "Amarillas": 1, "Texto Dashboard": "6 de 12 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↓ empeora", "texto": "-1 sucursal vs Oct" }, "criticos": [ "Suc 40 → IE 36%", "Suc 56 → IE 0%", "Suc 75 → IE 40%", "Suc 166 → IE 58%", "Suc 220 → IE 0%" ], "reincidencias": [ "Suc 40\nFrío: Oct 0%, Nov 77% / IE: Oct 22%, Nov 36%", "Suc 56\nIE: Jun 57%, Jul 67%, Ago 67%, Sep 33%, Oct 17%, Nov 0%", "Suc 166\nIE: Jun 70%, Jul 67%, Ago 33%, Sep 50%, Oct 62%, Nov 58%", "Suc 220\nIE: Ene 0%, Feb 0%, Mar 0%, Abr 0%, May 0%, Jun 0%, Jul 0%, Ago 0%, Sep 0%, Oct 0%, Nov 0%" ], "conclusiones": [ "Focos de atención inmediata: Priorizar las sucursales 56 y 220, que registran 0% de cumplimiento en Instalaciones Eléctricas. También requieren atención las sucursales 40, 75 y 166, con cumplimientos eléctricos del 36%, 40% y 58%, respectivamente.", "Riesgos operativos: La zona presenta 5 sucursales críticas, todas con incumplimientos en Instalaciones Eléctricas. La sucursal 220 registra 0% durante todos los meses del período analizado, mientras que la sucursal 56 muestra un deterioro sostenido desde agosto hasta alcanzar 0% en noviembre.", "Prioridades de gestión: Concentrar las acciones correctivas en Instalaciones Eléctricas, comenzando por las sucursales 56 y 220. Revisar las reincidencias de las sucursales 40 y 166 y atender los desvíos de la sucursal 75.", "Recomendaciones: Implementar un plan de recuperación del mantenimiento preventivo eléctrico para las 5 sucursales críticas. Verificar especialmente la programación y ejecución de tareas en la sucursal 220, debido a su incumplimiento prolongado. Reforzar el seguimiento de la zona, que disminuyó de 7 a 6 sucursales cumplidoras respecto de octubre." ] } ] };
    /* 
 
     ======================================================================================================
@@ -702,7 +710,7 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
     const data = dashboard.Zonas;
 
     // FUNCIONES DE RENDERIZADO
-    function bar(ok, warn, bad) {
+    function bar(ok, warn, bad, criticosList = []) {
       let h = '<div class="bar-container">';
       h += '<div class="bar">';
       for (let i = 0; i < ok; i++) {
@@ -712,7 +720,9 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
         h += '<div class="seg warn"></div>';
       }
       for (let i = 0; i < bad; i++) {
-        h += '<div class="seg bad"></div>';
+        const match = criticosList[i] ? criticosList[i].match(/Suc\s*(\d+)/i) : null;
+        const numSuc = match ? match[1] : '';
+        h += `<div class="seg bad">${numSuc}</div>`;
       }
       h += '</div>';
 
@@ -757,7 +767,8 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
           ${bar(
             z.Cumplen,
             z.Amarillas,
-            z.Criticas
+            z.Criticas,
+            z.criticos
           )}
 
           <div class="cum-text">
