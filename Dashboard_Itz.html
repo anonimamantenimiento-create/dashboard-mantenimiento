@@ -162,18 +162,24 @@
       margin: 12px 0 6px 0;
     }
 
-    .bar {
-      display: flex;
+  .bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
       gap: 4px;
       background: rgba(0, 0, 0, 0.04);
-      padding: 3px;
+      padding: 4px;
       border-radius: 8px;
     }
 
     .seg {
-      height: 10px;
-      flex: 1;
+      height: 18px;
       border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffffff;
     }
 
     .ok { background: var(--color-ok); }
@@ -691,7 +697,7 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
     👇 INICIO DE DATOS JSON - REEMPLAZAR ÚNICAMENTE EL CONTENIDO DE LA VARIABLE `dashboard` 👇
     ======================================================================================================
     */
-    const dashboard = {"Region":"Ituzaingo","Periodo":"Octubre 2026","Zonas":[{"Zona":"Ituzaingo","Semaforo":"🔴","Total":3,"Cumplen":1,"No cumplen":2,"Criticas":0,"Amarillas":2,"Texto Dashboard":"2 de 3 sucursales no cumplen el objetivo","Tendencia":{"estado":"↑ mejora","texto":"+1 sucursal vs Sep"},"criticos":[],"reincidencias":[],"conclusiones":["La zona presenta una mejora respecto de septiembre, aunque aún 2 de 3 instalaciones no alcanzan el objetivo.","El principal riesgo operativo es la baja cantidad de instalaciones cumplidoras, lo que reduce el margen ante nuevas desviaciones.","La prioridad de gestión debe enfocarse en recuperar las dos instalaciones que permanecen fuera de objetivo.","Se recomienda mantener el seguimiento cercano de los indicadores para sostener la mejora observada y alcanzar un mayor nivel de cumplimiento."]}]};
+    const dashboard = { "Region": "Ituzaingó", "Periodo": "Noviembre 2026", "Zonas": [ { "Zona": "Ituzaingo", "Semaforo": "🔴", "Total": 3, "Cumplen": 1, "No cumplen": 2, "Criticas": 0, "Amarillas": 2, "Texto Dashboard": "2 de 3 sucursales no cumplen el objetivo", "Tendencia": { "estado": "↔ estable", "texto": "sin cambios" }, "criticos": [], "reincidencias": [], "conclusiones": [ "Focos de atención inmediata: Las 2 sucursales que no cumplen el objetivo requieren seguimiento para identificar y corregir los desvíos pendientes.", "Riesgos operativos: El incumplimiento en 2 de los 3 establecimientos indica que todavía existen debilidades en la ejecución del mantenimiento preventivo. No se registran establecimientos clasificados como críticos.", "Prioridades de gestión: Concentrar las acciones de mejora en los 2 establecimientos clasificados en amarillo, buscando que alcancen el objetivo de cumplimiento.", "Recomendaciones: Revisar los planes de mantenimiento pendientes, coordinar acciones correctivas con los responsables de cada establecimiento y verificar su cumplimiento durante el próximo período. Mantener el seguimiento del establecimiento que cumple el objetivo." ] } ] };
     /* 
     ======================================================================================================
     👆 FIN DE DATOS JSON - NO TOCAR NADA DESDE AQUÍ EN ADELANTE 👆
@@ -701,7 +707,7 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
     const data = dashboard.Zonas;
 
     // FUNCIONES DE RENDERIZADO
-    function bar(ok, warn, bad) {
+    function bar(ok, warn, bad, criticosList = []) {
       let h = '<div class="bar-container">';
       h += '<div class="bar">';
       for (let i = 0; i < ok; i++) {
@@ -711,7 +717,9 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
         h += '<div class="seg warn"></div>';
       }
       for (let i = 0; i < bad; i++) {
-        h += '<div class="seg bad"></div>';
+        const match = criticosList[i] ? criticosList[i].match(/Suc\s*(\d+)/i) : null;
+        const numSuc = match ? match[1] : '';
+        h += `<div class="seg bad">${numSuc}</div>`;
       }
       h += '</div>';
 
@@ -756,7 +764,8 @@ Ene 0% | Feb 0% | Mar 0% | Abr 0% | May 0% | Jun 0%
           ${bar(
             z.Cumplen,
             z.Amarillas,
-            z.Criticas
+            z.Criticas,
+            z.criticos
           )}
 
           <div class="cum-text">
