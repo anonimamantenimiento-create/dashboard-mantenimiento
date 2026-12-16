@@ -163,8 +163,8 @@
     }
 
     .bar {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
       gap: 4px;
       background: rgba(0, 0, 0, 0.04);
       padding: 4px;
@@ -173,8 +173,6 @@
 
     .seg {
       height: 18px;
-      min-width: 24px;
-      flex: 1;
       border-radius: 4px;
       display: flex;
       align-items: center;
